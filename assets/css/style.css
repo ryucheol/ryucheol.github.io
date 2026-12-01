@@ -273,3 +273,17 @@ a:hover { color: var(--seal); }
   .backdrop { opacity: .22; filter: brightness(1) saturate(.6) sepia(.15); }
 }
 @media (max-width: 600px) { .backdrop { opacity: .26; } }
+
+/* 머리 밑 인용, 왼쪽 글 목록 + 오른쪽 큰 대쾌도 */
+.epigraphs { margin: 0 0 2.2rem; }
+.epigraphs blockquote { padding: 1rem 1.1rem; }
+.epigraphs p { font-size: .95rem; margin-bottom: .4rem; }
+.home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.4rem; align-items: start; }
+.home-grid .index { margin: 0; }
+.home-art { position: sticky; top: 1.5rem; }
+.thumb-big figcaption { font-size: .74rem; }
+@media (max-width: 860px) {
+  .home-grid { grid-template-columns: 1fr; }
+  .home-art { position: static; max-width: 22rem; margin: 0 auto; }
+  .thumb-big figcaption { display: block; }
+}
