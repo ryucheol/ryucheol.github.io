@@ -249,3 +249,19 @@ a:hover { color: var(--seal); }
 @media (max-width: 600px) {
   .backdrop { opacity: .11; background-position: 30% 40%; }
 }
+
+/* 첫 화면에서 글 목록이 보이도록 머리를 줄임 */
+.hero { grid-template-columns: minmax(0, 1fr) 9.5rem; gap: 1.8rem; padding: 2.2rem 0 1.6rem; align-items: center; }
+.hero h1 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin-bottom: .7rem; }
+.hero .lede { font-size: .95rem; }
+.hero .eyebrow { margin-bottom: .5rem; }
+.thumb figcaption { font-size: .68rem; }
+.index { margin-bottom: 3rem; }
+.toc a { padding: 1.2rem .4rem; }
+.epigraphs-foot { margin-top: 1rem; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 1rem; padding: 1.4rem 0 1rem; }
+  .hero .lede { display: none; }
+  .thumb { max-width: none; }
+  .thumb figcaption { display: none; }
+}
