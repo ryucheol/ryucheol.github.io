@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='8' fill='%23b8322a'/%3E%3Ctext x='32' y='45' text-anchor='middle' fill='%23f6f1e7' font-family='serif' font-weight='700' font-size='34'%3E케%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      {% include seal.html %}
+      <span class="brand-text">
+        <span class="brand-name">{{ site.title }}</span>
+        <span class="brand-tag">{{ site.tagline }}</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>글</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a>
+      <a href="{{ '/feed.xml' | relative_url }}">구독</a>
+    </nav>
+  </header>
+
+  <main class="sheet">
+    {{ content }}
+  </main>
+
+  <footer class="colophon">
+    <p>{% include seal.html %}<span>{{ site.title }}의 공책 · {{ 'now' | date: '%Y' }}</span></p>
+    <p class="small">글은 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>으로 나눕니다. 위키백과와 같은 조건입니다.</p>
+  </footer>
+</body>
+</html>

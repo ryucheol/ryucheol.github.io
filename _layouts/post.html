@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{% assign chars = content | strip_html | strip_newlines | size %}
+{% assign minutes = chars | divided_by: 500 | plus: 1 %}
+<article class="post">
+  <header class="post-head">
+    <p class="eyebrow">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
+      <span aria-hidden="true">·</span> {{ minutes }}분 읽기
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.tags.size > 0 %}
+    <p class="tags">{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <footer class="post-foot">
+    {% include seal.html %}
+    <div>
+      <p>고칠 데가 보이면 알려 주세요. 글은 계속 고쳐 씁니다.</p>
+      <p class="small">
+        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% endif %}
+        {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}
+        {% unless page.previous or page.next %}<a href="{{ '/' | relative_url }}">← 차례로</a>{% endunless %}
+      </p>
+    </div>
+  </footer>
+</article>

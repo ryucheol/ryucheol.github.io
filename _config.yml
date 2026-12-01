@@ -1,23 +1,17 @@
 title: 케골
-description: 생각과 그 결과물을 모아 두는 곳
+tagline: 읽고, 찾아보고, 적어 둔다
+description: 책과 사람과 땅이름을 따라가며 생각한 것을 적어 두는 공책
 author: 케골
 lang: ko
 url: "https://ryucheol.github.io"
 baseurl: ""
 
-theme: minima
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
 
 permalink: /:year/:month/:day/:title/
 timezone: Asia/Seoul
-
-minima:
-  date_format: "%Y-%m-%d"
-
-header_pages:
-  - about.md
 
 exclude:
   - README.md

@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<section class="hero">
+  <p class="eyebrow">공책 · 筆記</p>
+  <h1>{{ site.description }}</h1>
+  <p class="lede">책장을 넘기다 걸리는 이름이 있으면 따라가 본다. 위키백과 문서로, 옛 지도로, 오래된 신문으로. 이곳은 그 길에서 주운 것을 적어 두는 자리다.</p>
+</section>
+
+<section class="index">
+  <h2 class="section-label"><span>차례</span></h2>
+  <ol class="toc">
+    {% for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <span class="toc-no">{{ forloop.rindex | prepend: '00' | slice: -2, 2 }}</span>
+        <span class="toc-body">
+          <span class="toc-title">{{ post.title }}</span>
+          <span class="toc-excerpt">{{ post.excerpt | strip_html | truncate: 110 }}</span>
+          <span class="toc-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y. %-m. %-d.' }}</time>
+            {% for t in post.tags limit: 3 %}<span class="tag">{{ t }}</span>{% endfor %}
+          </span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
