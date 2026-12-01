@@ -265,3 +265,11 @@ a:hover { color: var(--seal); }
   .thumb { max-width: none; }
   .thumb figcaption { display: none; }
 }
+
+/* 배경 더 드러내기 */
+.backdrop { opacity: .34; filter: brightness(1.2) saturate(.75) sepia(.15) contrast(.92); }
+.sheet::before { opacity: .72; background: linear-gradient(to right, transparent, var(--paper) 6%, var(--paper) 94%, transparent); }
+@media (prefers-color-scheme: dark) {
+  .backdrop { opacity: .22; filter: brightness(1) saturate(.6) sepia(.15); }
+}
+@media (max-width: 600px) { .backdrop { opacity: .26; } }
