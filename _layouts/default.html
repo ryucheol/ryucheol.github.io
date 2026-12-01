@@ -13,6 +13,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='8' fill='%23b8322a'/%3E%3Ctext x='32' y='45' text-anchor='middle' fill='%23f6f1e7' font-family='serif' font-weight='700' font-size='34'%3E케%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true"></div>
   <header class="masthead">
     <a class="brand" href="{{ '/' | relative_url }}">
       {% include seal.html %}
@@ -34,6 +35,7 @@
 
   <footer class="colophon">
     <p>{% include seal.html %}<span>{{ site.title }}의 공책 · {{ 'now' | date: '%Y' }}</span></p>
+    <p class="small">배경 그림: <a href="https://commons.wikimedia.org/wiki/File:Korean_-_Chaekkori_-_Google_Art_Project.jpg">책거리 병풍</a>, 조선 후기 (위키미디어 공용, 퍼블릭 도메인).</p>
     <p class="small">글은 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>으로 나눕니다. 위키백과와 같은 조건입니다.</p>
   </footer>
 </body>

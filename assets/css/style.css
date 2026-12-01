@@ -230,11 +230,22 @@ a:hover { color: var(--seal); }
   .epigraphs blockquote:first-child { border-top: 0; }
 }
 
-/* 책거리 띠 */
-.band { margin: 0 0 2.6rem; }
-.band img {
-  display: block; width: 100%; height: 9.5rem; object-fit: cover; object-position: center 42%;
-  border: 1px solid var(--rule); filter: saturate(.9) sepia(.06);
+/* 책거리 병풍을 밝게 바랜 뒷배경으로 */
+.backdrop {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Korean_-_Chaekkori_-_Google_Art_Project.jpg?width=2400") center 40% / cover no-repeat;
+  opacity: .16; filter: brightness(1.35) saturate(.55) sepia(.2) contrast(.85);
 }
-.band figcaption { font-family: var(--sans); font-size: .74rem; color: var(--ink-faint); margin-top: .45rem; text-align: right; }
-@media (max-width: 600px) { .band img { height: 6.5rem; } }
+/* 가운데 글 읽는 자리는 종이처럼 덮어 글자가 또렷하게 */
+.sheet, .masthead, .colophon { position: relative; }
+.sheet::before {
+  content: ""; position: absolute; z-index: -1; inset: -1rem 0 0;
+  background: linear-gradient(to right, transparent, var(--paper) 8%, var(--paper) 92%, transparent);
+  opacity: .82;
+}
+@media (prefers-color-scheme: dark) {
+  .backdrop { opacity: .09; filter: brightness(.9) saturate(.5) sepia(.2); }
+}
+@media (max-width: 600px) {
+  .backdrop { opacity: .11; background-position: 30% 40%; }
+}
