@@ -229,3 +229,12 @@ a:hover { color: var(--seal); }
   .epigraphs blockquote { border-left: 0; border-top: 1px dashed var(--rule); padding-left: 0; }
   .epigraphs blockquote:first-child { border-top: 0; }
 }
+
+/* 책거리 띠 */
+.band { margin: 0 0 2.6rem; }
+.band img {
+  display: block; width: 100%; height: 9.5rem; object-fit: cover; object-position: center 42%;
+  border: 1px solid var(--rule); filter: saturate(.9) sepia(.06);
+}
+.band figcaption { font-family: var(--sans); font-size: .74rem; color: var(--ink-faint); margin-top: .45rem; text-align: right; }
+@media (max-width: 600px) { .band img { height: 6.5rem; } }
