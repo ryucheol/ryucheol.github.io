@@ -10,6 +10,7 @@ layout: default
       <span aria-hidden="true">·</span> {{ minutes }}분 읽기
     </p>
     <h1>{{ page.title }}</h1>
+    <p class="editsection">[ <a href="https://github.com/ryucheol/ryucheol.github.io/blob/main/{{ page.path }}">원본 보기</a> | <a href="https://github.com/ryucheol/ryucheol.github.io/commits/main/{{ page.path }}">역사 보기</a> ]</p>
     {% if page.tags.size > 0 %}
     <p class="tags">{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>
     {% endif %}
@@ -22,7 +23,7 @@ layout: default
   <footer class="post-foot">
     {% include seal.html %}
     <div>
-      <p>고칠 데가 보이면 알려 주세요. 글은 계속 고쳐 씁니다.</p>
+      <p>토론이 없으면 총의도 없습니다. 고칠 데가 보이면 알려 주세요. 글은 계속 고쳐 씁니다.</p>
       <p class="small">
         {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% endif %}
         {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}

@@ -2,13 +2,36 @@
 layout: default
 ---
 <section class="hero">
-  <p class="eyebrow">공책 · 筆記</p>
-  <h1>{{ site.description }}</h1>
-  <p class="lede">책장을 넘기다 걸리는 이름이 있으면 따라가 본다. 위키백과 문서로, 옛 지도로, 오래된 신문으로. 이곳은 그 길에서 주운 것을 적어 두는 자리다.</p>
+  <div class="hero-text">
+    <p class="eyebrow">공책 · 筆記</p>
+    <h1>{{ site.description }}</h1>
+    <p class="lede">책장을 넘기다 걸리는 이름이 있으면 따라가 본다. 위키백과 문서로, 옛 지도로, 오래된 신문으로. 이곳은 그 길에서 주운 것을 적어 두는 자리다.</p>
+  </div>
+  <figure class="thumb">
+    <a href="https://commons.wikimedia.org/wiki/File:Yu_Suk,_Daekwaedo.jpg">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yu_Suk,_Daekwaedo.jpg?width=640" alt="유숙의 「대쾌도」. 길목에 모인 사람들이 씨름과 택견을 구경하는 그림" loading="lazy">
+    </a>
+    <figcaption>유숙, 「대쾌도(大快圖)」, 1846. 꽃 피는 봄날 길목에 모여 씨름과 택견을 즐기는 사람들. <a href="https://commons.wikimedia.org/wiki/File:Yu_Suk,_Daekwaedo.jpg">위키미디어 공용</a></figcaption>
+  </figure>
+</section>
+
+<section class="epigraphs" aria-label="머리글">
+  <blockquote>
+    <p>자유의 정신은 무엇이 옳은지에 대해서 과도한 확신을 하지 않는 것이다.</p>
+    <cite>배운손(Learned Hand)</cite>
+  </blockquote>
+  <blockquote lang="zh-Hant">
+    <p>子曰 君子博學於文 約之以禮 亦可以弗畔矣夫</p>
+    <cite>공자, 『논어』 옹야 · 글을 널리 배우고 예로 묶으면 어긋나지 않는다</cite>
+  </blockquote>
+  <blockquote class="signed">
+    <p>토론이 없으면 총의도 없습니다.</p>
+    <cite><span class="sig">케골</span> 2014년 1월 17일 (금) 10:19 (KST)</cite>
+  </blockquote>
 </section>
 
 <section class="index">
-  <h2 class="section-label"><span>차례</span></h2>
+  <h2 class="wiki-h2">생각 <span class="editsection">[ <a href="https://github.com/ryucheol/ryucheol.github.io/tree/main/_posts">원본 보기</a> ]</span></h2>
   <ol class="toc">
     {% for post in site.posts %}
     <li>

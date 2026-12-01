@@ -167,3 +167,65 @@ a:hover { color: var(--seal); }
   .toc-no { font-size: 1.2rem; }
   .post-head { padding-top: 2.6rem; }
 }
+
+/* ── 위키백과 사용자 문서에서 가져온 것들 ── */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 2.4rem; align-items: start; max-width: none; }
+.hero-text { max-width: var(--measure); }
+
+/* 섬네일 틀: 위키 그림 상자 */
+.thumb {
+  margin: 0; padding: .35rem; background: var(--paper-2);
+  border: 1px solid var(--rule); box-shadow: 0 1px 0 rgba(0,0,0,.03);
+}
+.thumb img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); filter: saturate(.92) sepia(.08); }
+.thumb figcaption { font-family: var(--sans); font-size: .74rem; line-height: 1.6; color: var(--ink-soft); padding: .45rem .2rem .1rem; }
+
+/* 머리글: 사용자 문서 첫머리의 인용들 */
+.epigraphs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+  margin: 0 0 3.2rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.epigraphs blockquote { margin: 0; padding: 1.4rem 1.3rem; border-left: 1px dashed var(--rule); }
+.epigraphs blockquote:first-child { border-left: 0; padding-left: 0; }
+.epigraphs p { margin: 0 0 .6rem; font-family: var(--serif); font-size: 1.02rem; line-height: 1.7; }
+.epigraphs blockquote[lang] p { letter-spacing: .12em; }
+.epigraphs cite { font-style: normal; font-family: var(--sans); font-size: .74rem; color: var(--ink-faint); }
+.epigraphs cite::before { content: "— "; }
+.signed cite::before { content: "--"; }
+.sig { color: var(--link); font-family: var(--serif); font-weight: 700; margin-right: .3rem; }
+
+/* 위키 절 제목과 [편집] 링크 */
+.wiki-h2 {
+  font-family: var(--serif); font-weight: 700; font-size: 1.45rem; margin: 0 0 .4rem;
+  padding-bottom: .3rem; border-bottom: 1px solid var(--rule);
+}
+.editsection { font-family: var(--sans); font-size: .74rem; font-weight: 400; color: var(--ink-faint); margin: 0 0 .9rem; }
+.editsection a { text-decoration: none; }
+.wiki-h2 .editsection { margin-left: .5rem; }
+.prose h2 { border-left: 0; padding-left: 0; padding-bottom: .3rem; border-bottom: 1px solid var(--rule); }
+.prose h2::before { content: "§"; color: var(--seal); margin-right: .45rem; font-weight: 400; }
+
+/* 사용자 상자 */
+.userboxes { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 2rem; }
+.userbox {
+  display: flex; align-items: stretch; width: 15.5rem; min-height: 3.4rem;
+  border: 1px solid var(--ub-edge); background: var(--ub-bg); font-family: var(--sans); font-size: .8rem; line-height: 1.45;
+}
+.ub-id {
+  flex: none; width: 3.4rem; display: grid; place-items: center;
+  background: var(--ub-edge); color: #fff; font-family: var(--serif); font-weight: 800; font-size: 1.2rem;
+}
+.ub-text { padding: .45rem .65rem; align-self: center; color: #2a2622; }
+.ub-text a { color: inherit; }
+.ub-wiki    { --ub-edge: #6b7a8f; --ub-bg: #e8edf3; }
+.ub-history { --ub-edge: #9a7b3c; --ub-bg: #f4ecd8; }
+.ub-copy    { --ub-edge: #7a5c8a; --ub-bg: #efe6f3; }
+.ub-ccbysa  { --ub-edge: #b8322a; --ub-bg: #f7e4e1; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .thumb { max-width: 20rem; }
+  .epigraphs { grid-template-columns: 1fr; }
+  .epigraphs blockquote { border-left: 0; border-top: 1px dashed var(--rule); padding-left: 0; }
+  .epigraphs blockquote:first-child { border-top: 0; }
+}
